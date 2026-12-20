@@ -1,0 +1,10 @@
+# 평가를 실행한 환경의 라이브러리 버전
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+
+# 모델 학습에 쓰이는 수치 계산 및 병렬 처리 의존성
+numpy==2.4.6
+scipy==1.17.1
+joblib==1.6.0
+threadpoolctl==3.8.0
