@@ -1,0 +1,2 @@
+model,parameter,value,train_top3_accuracy,valid_top3_accuracy,valid_top3_hits,valid_reports,random_top3_accuracy,times_random,test_reports,test_top3_hits,test_top3_accuracy,test_times_random,test_minus_valid_pp
+Logistic Regression,C,10.0,0.9997377622377622,0.9856254856254856,12685,12870,0.06,16.427091427091426,12870,12699,0.9867132867132867,16.445221445221446,0.10878010878011546
