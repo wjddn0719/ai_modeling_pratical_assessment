@@ -14,6 +14,7 @@
 | [colab_models/](colab_models/) | 기준선 2개와 분류 모델 4개의 개별 Colab 노트북 |
 | [scoreboard.csv](scoreboard.csv) | 모델의 기본 설정으로 비교한 Valid 성적 |
 | [faa_evaluation_colab.ipynb](faa_evaluation_colab.ipynb) | 설정별 Train·Valid 비교, 혼동행렬, 최종 모델 선정 |
+| [faa_threshold_colab.ipynb](faa_threshold_colab.ipynb) | Valid의 Top-K 정확도와 자동 분류 임계값 실험 |
 | [evaluation/](evaluation/) | 설정별 점수, 혼동행렬, K=3 성적, 최종 Test 기록 |
 | [GitHub의 figures 폴더](https://github.com/wjddn0719/ai_modeling_pratical_assessment/tree/main/figures) | 보고서에 넣을 그래프 5개 |
 | [CLAUDE.md](CLAUDE.md), [ai_log.md](ai_log.md) | 프로젝트 규칙과 AI 사용 기록 |
@@ -28,7 +29,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Colab에서는 두 노트북을 같은 작업 폴더에서 순서대로 실행한다. 원본부터 다시 만들려면 `faa_sdr_colab.ipynb`를 실행하고, 이어서 `faa_evaluation_colab.ipynb`의 Valid 평가까지 실행한다. 저장소에 포함된 Train·Valid CSV를 사용할 경우 평가 노트북부터 실행해도 된다.
+Colab에서는 노트북을 같은 작업 폴더에서 순서대로 실행한다. 원본부터 다시 만들려면 `faa_sdr_colab.ipynb`를 실행하고, 이어서 `faa_evaluation_colab.ipynb`의 Valid 평가까지 실행한다. 저장소에 포함된 Train·Valid CSV를 사용할 경우 평가 노트북부터 실행해도 된다. `faa_threshold_colab.ipynb`를 실행하면 Valid 임계값 실험을 재현할 수 있다.
 
 로컬에서는 저장소 루트에서 아래 명령으로 같은 노트북 코드 셀을 실행할 수 있다. 전체 재현에는 FAA 원본을 다운로드할 인터넷 연결이 필요하다.
 
@@ -37,7 +38,7 @@ MPLBACKEND=Agg OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 OMP_NUM_THREADS=2
 import json
 from pathlib import Path
 
-for name in ("faa_sdr_colab.ipynb", "faa_evaluation_colab.ipynb"):
+for name in ("faa_sdr_colab.ipynb", "faa_evaluation_colab.ipynb", "faa_threshold_colab.ipynb"):
     notebook = json.loads(Path(name).read_text(encoding="utf-8"))
     scope = {}
     for cell in notebook["cells"]:
@@ -48,6 +49,7 @@ PY
 
 - [설정별 점수](evaluation/overfitting.csv)에는 12개 실험의 Train·Valid Top-3 정확도가 있다.
 - [모델별 평가표](evaluation/scoreboard.csv)에는 모델별 최적 설정, Valid 적중 건수, 무작위 대비 배수가 있다.
+- [임계값 실험 결과](evaluation/threshold.csv)에는 Valid의 K=1~5 정확도와 임계값별 자동 분류 비율·정밀도·재현율이 있다.
 - [최종 Test 기록](evaluation/test_result.csv)에는 최종 모델을 한 번 평가한 결과가 있다. 재현 확인에서는 이 기록의 적중 건수와 비율을 대조한다.
 
 ### 재현 확인 · 2026-12-20
